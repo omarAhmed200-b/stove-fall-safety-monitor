@@ -15,7 +15,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-WEIGHTS = ROOT / "weights"
+MODELS_DIR = ROOT / "Models"
 
 MODELS = {
     "yolov8s-worldv2.pt": {
@@ -57,10 +57,10 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="Only report whether valid files are present.")
     args = parser.parse_args()
 
-    WEIGHTS.mkdir(exist_ok=True)
+    MODELS_DIR.mkdir(exist_ok=True)
     missing = []
     for relative_name, metadata in MODELS.items():
-        destination = WEIGHTS / relative_name
+        destination = MODELS_DIR / relative_name
         destination.parent.mkdir(parents=True, exist_ok=True)
         if not args.force and valid(destination, metadata["minimum_bytes"]):
             print(f"OK: {destination.relative_to(ROOT)}")

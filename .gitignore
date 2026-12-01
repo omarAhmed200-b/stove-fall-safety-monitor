@@ -7,13 +7,15 @@ __pycache__/
 .mypy_cache/
 
 # Downloaded model weights (never commit these large files)
-weights/*
-!weights/.gitkeep
+Models/**
+!Models/.gitkeep
 *.pt
 *.onnx
 *.engine
 
 # Generated monitor output
+Results/*
+!Results/.gitkeep
 results/
 alerts/
 camera_alerts/
@@ -31,6 +33,10 @@ detection.jpeg
 dte.jpeg
 dtetc.jpeg
 falling.jpeg
+weights/
+examples/
+docs/
+scripts/
 
 # IDE, OS, secrets, and logs
 .vscode/

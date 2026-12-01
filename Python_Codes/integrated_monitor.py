@@ -7,17 +7,22 @@ import numpy as np
 from pathlib import Path
 from collections import deque, defaultdict
 from ultralytics import YOLO, YOLOWorld
+from ultralytics.nn import text_model
 
 
 # ==========================================
 # LOCAL MODEL PATHS
 # ==========================================
 
-BASE = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
-STOVE_MODEL = BASE / "weights" / "yolov8s-worldv2.pt"
-POSE_MODEL = BASE / "weights" / "yolov8n-pose.pt"
-CLIP_MODEL = BASE / "weights/clip/ViT-B-32.pt"
+STOVE_MODEL = ROOT / "Models" / "yolov8s-worldv2.pt"
+POSE_MODEL = ROOT / "Models" / "yolov8n-pose.pt"
+CLIP_MODEL = ROOT / "Models" / "clip" / "ViT-B-32.pt"
+
+# YOLO-World's text encoder uses Ultralytics' weight directory. Keep that
+# cache inside this project so the local CLIP asset is reused offline.
+text_model.WEIGHTS_DIR = ROOT / "Models"
 
 STOVE_CLASSES = [
     "gas stove",
@@ -1182,7 +1187,7 @@ def main():
             static=True
         )
 
-        output_dir = BASE / "results"
+        output_dir = ROOT / "Results"
 
         output_dir.mkdir(exist_ok=True)
 
