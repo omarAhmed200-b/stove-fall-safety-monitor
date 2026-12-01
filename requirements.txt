@@ -1,0 +1,4 @@
+# Tested with Python 3.10 on Ubuntu. Python 3.10 or 3.11 is recommended.
+ultralytics==8.4.177
+opencv-python>=4.8,<5
+numpy>=1.23,<3

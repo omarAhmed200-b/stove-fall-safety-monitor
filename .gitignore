@@ -1,0 +1,42 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Downloaded model weights (never commit these large files)
+weights/*
+!weights/.gitkeep
+*.pt
+*.onnx
+*.engine
+
+# Generated monitor output
+results/
+alerts/
+camera_alerts/
+runs/
+
+# Local development material retained outside the published repository
+child_safety_test_dataset/
+stove_detection/
+child_fall.py
+child_fall_image.py
+child_fall_camera.py
+fall_detector.py
+child.png
+detection.jpeg
+dte.jpeg
+dtetc.jpeg
+falling.jpeg
+
+# IDE, OS, secrets, and logs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
